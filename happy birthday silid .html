@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Birthday Nailong 💛</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #1a0033, #000);
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+/* NEON PARTICLES */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#ff00ff;
+    border-radius:50%;
+    animation: fall 5s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(110vh);}
+}
+
+/* CARD */
+.card{
+    background: rgba(255,255,255,0.05);
+    border:2px solid #ff00ff;
+    box-shadow: 0 0 20px #ff00ff, 0 0 60px #00ffff;
+    backdrop-filter: blur(10px);
+    padding:25px;
+    border-radius:20px;
+    width:320px;
+    text-align:center;
+    animation: pop 0.8s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.5); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+/* NAILONG IMAGE */
+.photo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:3px solid #00ffff;
+    box-shadow:0 0 20px #00ffff;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+/* NEON TEXT */
+.neon{
+    font-size:22px;
+    font-weight:bold;
+    color:#fff;
+    text-shadow:
+    0 0 5px #ff00ff,
+    0 0 10px #ff00ff,
+    0 0 20px #00ffff;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{filter:brightness(1);}
+    to{filter:brightness(1.5);}
+}
+
+/* GLITCH TEXT */
+.glitch{
+    font-size:18px;
+    position:relative;
+    color:#fff;
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker{
+    0%,100%{opacity:1;}
+    50%{opacity:0.6;}
+}
+
+/* BUTTON NEON */
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff00ff,#00ffff);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 0 10px #ff00ff;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px #00ffff;
+}
+
+/* HIDE */
+#card2{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<script>
+for(let i=0;i<30;i++){
+    let p=document.createElement("div");
+    p.classList.add("particle");
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(2+Math.random()*5)+"s";
+    p.style.background=["#ff00ff","#00ffff","#ffffff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- CARD 1 -->
+<div class="card" id="card1">
+    <div class="neon">🎉 barakkallah fi umrik 🎉</div>
+    
+    <!-- NAILONG STYLE -->
+    <img src="hbd lid.png" class="photo" alt="nailong">
+
+    <p class="glitch">Selamat ulang tahun Lidya 💛</p>
+    <p>nambah cantik dan gemes aja deh  ✨</p>
+
+    <button onclick="show()">🎁 Open me</button>
+</div>
+
+<!-- CARD 2 -->
+<div class="card" id="card2">
+    <div class="neon">💖 HAPPY BIRTHDAY LIDYA 💖</div>
+
+    <img src="hbd lid.png" class="photo">
+
+    <p class="glitch">
+        Level up +1 🎮<br><br>
+        semoga panjang umur sehat selalu✨<br>
+        rezeki auto glow up 💰<br>
+        dan jadi anak ceria💛
+    </p>
+
+    <p class="neon">From: Zahra 💛</p>
+
+    <button onclick="back()">🔙 Back</button>
+</div>
+
+<script>
+function show(){
+    document.getElementById("card1").style.display="none";
+    document.getElementById("card2").style.display="block";
+}
+
+function back(){
+    document.getElementById("card2").style.display="none";
+    document.getElementById("card1").style.display="block";
+}
+</script>
+
+</body>
+</html>
